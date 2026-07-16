@@ -5,11 +5,23 @@ const Footer = () => {
     <footer className="mx-auto mt-8 max-w-[1600px] px-6 pb-8 lg:px-12">
       <div className="relative overflow-hidden rounded-[36px] bg-black px-10 py-14 text-white lg:px-16 lg:py-16">
 
-        {/* Background glow */}
+       
         <div className="pointer-events-none absolute -bottom-28 -left-24 h-[320px] w-[320px] rounded-full bg-[#F4A62A]/25 blur-[120px]" />
         <div className="pointer-events-none absolute -bottom-32 right-[-60px] h-[320px] w-[320px] rounded-full bg-[#0B4D8F]/20 blur-[120px]" />
 
-        <div className="relative grid gap-12 lg:grid-cols-[1fr_1fr_1fr_1fr]">
+        <div className="
+    relative
+    grid
+    grid-cols-1
+    gap-10
+
+    sm:grid-cols-2
+    sm:gap-x-12
+    sm:gap-y-10
+
+    lg:grid-cols-4
+    lg:gap-12
+  ">
 
           {/* Product */}
           <div>
@@ -79,7 +91,7 @@ const Footer = () => {
           </div>
 
           {/* Connect */}
-          <div className="flex flex-col lg:items-end">
+          <div className="flex flex-col items-start lg:items-end">
             <h3 className="mb-6 text-[24px] font-medium">
               Connect
             </h3>
@@ -102,7 +114,7 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Bottom */}
+      
 
         <div className="relative mt-16 border-t border-white/10 pt-8 text-center text-[15px] text-white/45 lg:text-right">
           © 2026 Lorem.app. All rights reserved.
