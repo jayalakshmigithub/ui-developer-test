@@ -88,10 +88,10 @@ const OrbitSection = () => {
              to-[#f9f9f9]"
         />
         <div className="relative z-20 mx-auto flex max-w-[1450px] flex-col justify-center px-[38px] py-[100px] sm:px-[74px] sm:py-[154px] lg:min-h-[430px] lg:px-[122px] lg:py-[180px]">
-          <h2 className="max-w-[1420px] text-[38px] font-light  leading-[1.04] tracking-[-0.06em] text-[#292929] sm:text-[57px] lg:text-[68px] xl:text-[74px] mt-10">
+          <h2 className="max-w-[1420px] text-[38px] font-light  leading-[1.04] tracking-[-0.06em] text-[#292929] sm:text-[57px] lg:text-[66px] xl:text-[72px] mt-10">
             PDFs get forged. Emails get lost. Manual checks create liability.
           </h2>
-          <p className="mt-7 max-w-[1410px] text-[31px] font-light leading-[1.1] tracking-[-0.055em] text-gray-400 sm:text-[45px] lg:mt-10 lg:text-[59px] xl:text-[64px]">
+          <p className="mt-7 max-w-[1410px] text-[28px] font-light leading-[1.1] tracking-[-0.055em] text-gray-400 sm:text-[45px] lg:mt-10 lg:text-[54px] xl:text-[60px]">
             Lorem replaces static documents with cryptographically signed
             credentials issued directly from the source, with a full audit
             trail.

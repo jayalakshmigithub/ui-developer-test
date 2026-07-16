@@ -10,9 +10,8 @@ function App() {
    <Navbar/>
     <Hero/>
     <OrbitSection/>
-   {/* <OrbitSection/>
-   <PlatformPreview/>
-   <Footer/>  */}
+    <PlatformPreview/>
+   <Footer/>  
    </>
   );
 }

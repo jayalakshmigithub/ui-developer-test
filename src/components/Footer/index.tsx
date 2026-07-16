@@ -1,11 +1,116 @@
-
+import { footerLinks } from "./footerData";
 
 const Footer = () => {
   return (
-    <section>
-Footer
-    </section>
-  )
-}
+    <footer className="mx-auto mt-8 max-w-[1600px] px-6 pb-8 lg:px-12">
+      <div className="relative overflow-hidden rounded-[36px] bg-black px-10 py-14 text-white lg:px-16 lg:py-16">
 
-export default Footer
+        {/* Background glow */}
+        <div className="pointer-events-none absolute -bottom-28 -left-24 h-[320px] w-[320px] rounded-full bg-[#F4A62A]/25 blur-[120px]" />
+        <div className="pointer-events-none absolute -bottom-32 right-[-60px] h-[320px] w-[320px] rounded-full bg-[#0B4D8F]/20 blur-[120px]" />
+
+        <div className="relative grid gap-12 lg:grid-cols-[1fr_1fr_1fr_1fr]">
+
+          {/* Product */}
+          <div>
+            <h3 className="mb-6 text-[24px] font-medium">
+              Product
+            </h3>
+
+            <ul className="space-y-3">
+              {footerLinks.product.map((item) => (
+                <li key={item}>
+                  <a
+                    href="#"
+                    className="text-[17px] text-white/70 transition hover:text-white"
+                  >
+                    {item}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Company */}
+          <div>
+            <h3 className="mb-6 text-[24px] font-medium">
+              Company & Resources
+            </h3>
+
+            <ul className="space-y-3">
+              {footerLinks.company.map((item) => (
+                <li key={item}>
+                  <a
+                    href="#"
+                    className="text-[17px] text-white/70 transition hover:text-white"
+                  >
+                    {item}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h3 className="mb-6 text-[24px] font-medium">
+              Contact
+            </h3>
+
+            <div className="space-y-4 text-[17px] text-white/70">
+              <p className="flex items-center gap-3">
+                <img
+                  src="/assets/icons/location.svg"
+                  alt=""
+                  className="h-5 w-5"
+                />
+                USA
+              </p>
+
+              <p className="flex items-center gap-3">
+                <img
+                  src="/assets/icons/phone.svg"
+                  alt=""
+                  className="h-5 w-5"
+                />
+                +971 51 547 3625
+              </p>
+            </div>
+          </div>
+
+          {/* Connect */}
+          <div className="flex flex-col lg:items-end">
+            <h3 className="mb-6 text-[24px] font-medium">
+              Connect
+            </h3>
+
+            <div className="flex gap-3">
+              {["linkedin", "instagram", "mail"].map((icon) => (
+                <a
+                  key={icon}
+                  href="#"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 transition hover:border-white"
+                >
+                  <img
+                    src={`/assets/icons/${icon}.svg`}
+                    alt={icon}
+                    className="h-5 w-5"
+                  />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom */}
+
+        <div className="relative mt-16 border-t border-white/10 pt-8 text-center text-[15px] text-white/45 lg:text-right">
+          © 2026 Lorem.app. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;
+
