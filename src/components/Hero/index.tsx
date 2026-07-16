@@ -69,7 +69,7 @@ useMotionValueEvent(scrollYProgress, "change", (v)=>{
           </a>
         </motion.div>
 
-        <div className="relative lg:-translate-y-8 h-[490px]  w-full sm:mt-8 sm:h-[590px] lg:mt-[58px] lg:h-[560px]">
+        <div className="relative lg:-translate-y-8 h-[490px]  w-full sm:mt-8 sm:h-[590px] lg:mt-[58px] lg:h-[580px]">
   <img
   src="/assets/images/hero_gradient.png"
   alt=""
@@ -88,14 +88,14 @@ className="pointer-events-none absolute left-1/2 top-[-1100px] z-0 h-auto w-[110
           <motion.img
             src="/assets/images/card1.png"
             alt="250+ trusted organizations"
-            className="absolute left-[-42px] top-[106px] z-20 h-auto w-[212px] rounded-[15px] shadow-[0_12px_28px_rgba(60,60,60,0.08)] sm:left-[2%] sm:top-[132px] sm:w-[278px] lg:left-[9%] lg:top-[44px] lg:w-[310px]"
+            className="absolute left-[-42px] top-[106px] z-20 h-auto w-[212px] rounded-[15px] shadow-[0_12px_28px_rgba(60,60,60,0.08)] sm:left-[2%] sm:top-[132px] sm:w-[278px] lg:left-[9%] lg:top-[44px] lg:w-[310px] "
             style={{ opacity: leftCardOpacity, y: leftCardY }}
           />
 
           <motion.img
             src="/assets/images/card2.png"
             alt="10,000+ credentials verified securely"
-            className="absolute right-[-45px] top-[298px] z-20 h-auto w-[212px] rounded-[15px] shadow-[0_12px_28px_rgba(60,60,60,0.08)] sm:right-[2%] sm:top-[372px] sm:w-[278px] lg:right-[6%] lg:top-[211px] lg:w-[310px]"
+            className="absolute right-[-45px] top-[298px] z-20 h-auto w-[212px] rounded-[15px] shadow-[0_12px_28px_rgba(60,60,60,0.08)] sm:right-[2%] sm:top-[372px] sm:w-[278px] lg:right-[6%] lg:top-[211px] lg:w-[310px] "
             style={{ opacity: rightCardOpacity, y: rightCardY }}
           />
         </div>
