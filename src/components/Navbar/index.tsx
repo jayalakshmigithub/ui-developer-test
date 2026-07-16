@@ -9,7 +9,7 @@ const navigationLinks = [
 
 const Navbar = () => {
   return (
-    <header className="px-5 pt-6 lg:px-10 lg:pt-7">
+    <header className="px-5 pt-6 lg:px-10 lg:pt-7 bg-[#f9f9f9] ">
       <nav
         aria-label="Primary navigation"
         
