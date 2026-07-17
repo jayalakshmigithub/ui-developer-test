@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 const navigationLinks = [
   { label: "Home", href: "#home" },
   { label: "Solution", href: "#solution" },
@@ -8,16 +10,60 @@ const navigationLinks = [
 ];
 
 const Navbar = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+  
+  useEffect(() => {
+  const sections = document.querySelectorAll("section[id]");
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id);
+        }
+      });
+    },
+    {
+      threshold: 0.6,
+    }
+  );
+
+  sections.forEach((section) => observer.observe(section));
+
+  return () => observer.disconnect();
+}, []);
   return (
-    <header className="px-5 pt-6 lg:px-10 lg:pt-7 bg-[#f9f9f9] ">
+    <header className="fixed -top-4 left-0 right-0 z-[9999] lg:bg-[#f9f9f9]/80 backdrop-blur-xl ">
+      <div className="px-2 py-4 lg:px-10 lg:py-5"></div>
       <nav
         aria-label="Primary navigation"
         
-  className="mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto_1fr] items-center rounded-full bg-white px-10 py-3 shadow-sm lg:px-12"
+  className="
+    mx-auto
+    flex
+    items-center
+    justify-between
+
+    w-full
+    max-w-6xl
+
+    px-0
+    py-2
+
+    lg:grid
+    lg:grid-cols-[1fr_auto_1fr]
+
+    lg:rounded-full
+    lg:bg-white
+    lg:px-12
+    lg:py-3
+    lg:shadow-sm
+  "
 >
       
         <a aria-label="Home" className="w-fit" href="#home">
-          <img alt="" className="ml-3 h-10 w-10 object-contain" src="/assets/images/logo.png" />
+          <img alt="" className=" h-10 w-10 object-contain ml-2" src="/assets/images/logo.png" />
         </a>
 
         <ul className="hidden items-center gap-8 lg:flex">
@@ -25,11 +71,14 @@ const Navbar = () => {
             <li key={label}>
               <a
                 aria-current={label === "Home" ? "page" : undefined}
-                className={`text-[17px] font-medium transition-colors duration-200 ${
-                  label === "Home"
-                    ? "text-[#ef9700]"
-                    : "text-[#8b8b8b] hover:text-[#ef9700]"
-                }`}
+                className={`text-[17px] font-medium transition-colors duration-200
+                ${
+activeSection === href.replace("#","")
+? "text-[#ef9700]"
+: "text-[#8b8b8b] hover:text-[#ef9700]"
+}
+
+                `}
                 href={href}
               >
                 {label}
@@ -38,7 +87,7 @@ const Navbar = () => {
           ))}
         </ul>
 
-        <div className="justify-self-end">
+        <div className="ml-auto flex items-center">
           <a
            className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-[#0A192F] to-[#002966] px-[14px] py-[10px] text-sm font-medium text-white transition-all duration-200 hover:brightness-110 lg:mr-2 lg:inline-flex"
             href="#sign-in"
@@ -47,8 +96,9 @@ const Navbar = () => {
             <span aria-hidden="true" className="text-lg leading-none">↗</span>
           </a>
           <button
+           onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Open navigation menu"
-            className="grid h-10 w-10 place-items-center rounded-full text-[#071c3e] lg:hidden mr-2"
+            className="grid h-10 w-10 place-items-center rounded-full text-[#071c3e] lg:hidden mr-2 "
             type="button"
           >
             <svg aria-hidden="true" className="h-6 w-6" fill="none" viewBox="0 0 24 24">
@@ -57,6 +107,40 @@ const Navbar = () => {
           </button>
         </div>
       </nav>
+      {menuOpen && (
+  <div
+    className="
+      mt-3
+      rounded-4xl
+      bg-white
+      shadow-xl
+      lg:hidden
+      
+      m-5
+    "
+  >
+    {navigationLinks.map(({ label, href }) => (
+      <a
+        key={label}
+        href={href}
+        onClick={() => setMenuOpen(false)}
+        className="
+          flex
+         
+          justify-center
+          border-b
+          border-gray-100
+          px-10
+          py-4
+          text-[#292929]
+          last:border-none
+        "
+      >
+        {label}
+      </a>
+    ))}
+  </div>
+)}
     </header>
   );
 };

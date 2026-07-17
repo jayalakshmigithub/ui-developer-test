@@ -15,7 +15,7 @@ const FeatureCard = ({ title, description, image,index }: Props) => {
   }} className=" feature-card overflow-hidden rounded-[34px] border-2 border-gray-300 bg-white">
       <div className="grid items-start lg:grid-cols-[380px_1fr]">
 
-        {/* Left Content */}
+        {/*  Content */}
         <div className="p-8 lg:p-6">
           <h3 className="max-w-[320px] text-[24px] font-medium leading-[1.1] tracking-[-0.03em] text-[#292929]">
             {title}
@@ -26,13 +26,15 @@ const FeatureCard = ({ title, description, image,index }: Props) => {
           </p>
         </div>
 
-        {/* Right Image */}
+        {/*  Image */}
         <div className="flex items-start justify-center p-6 lg:p-8">
-          <img
-            src={image}
-            alt={title}
-            className="w-[92%] rounded-[18px] border border-[#ECECEC] shadow-[-35px_0_60px_rgba(90,90,90,0.28)]"
-          />
+         <img
+  src={image}
+  alt={title}
+  loading="lazy"
+  decoding="async"
+  className="w-[92%] rounded-[18px] border border-[#ECECEC] shadow-[-35px_0_60px_rgba(90,90,90,0.28)]"
+/>
         </div>
 
       </div>

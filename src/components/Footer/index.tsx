@@ -3,13 +3,28 @@ import { useEffect, useRef, useState } from "react";
 
 const Footer = () => {
   const footerRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
 const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
 
-const prefersReducedMotion = window.matchMedia(
-  "(prefers-reduced-motion: reduce)"
-).matches;
-const videoRef = useRef<HTMLVideoElement>(null);
+const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+
+useEffect(() => {
+  const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  setPrefersReducedMotion(mediaQuery.matches);
+
+  const handleChange = (e: MediaQueryListEvent) => {
+    setPrefersReducedMotion(e.matches);
+  };
+
+  mediaQuery.addEventListener("change", handleChange);
+
+  return () => {
+    mediaQuery.removeEventListener("change", handleChange);
+  };
+}, []);
+
 useEffect(() => {
   const observer = new IntersectionObserver(
     ([entry]) => {
@@ -35,9 +50,9 @@ useEffect(() => {
   }
 }, [shouldLoadVideo]);
   return (
-    <footer ref={footerRef} className="mx-auto mt-4 max-w-[1600px] px-6 pb-8 lg:px-12 lg:-mt-50">
+    <footer ref={footerRef} id="contact" className="mx-auto mt-4 max-w-[1600px] px-6 pb-8 lg:px-12 lg:-mt-50">
       <div className="relative overflow-hidden rounded-[36px] bg-black px-10 py-14 text-white lg:px-16 lg:py-16">
-     {
+     {/* {
   shouldLoadVideo && !prefersReducedMotion && (
     <video
       ref={videoRef}
@@ -64,8 +79,50 @@ useEffect(() => {
       />
     </video>
   )
-}
-
+} */}
+{prefersReducedMotion ? (
+  <img
+    src="/assets/images/footerStatic.png"
+    alt="footer static image reduced motion"
+    aria-hidden="true"
+    className="
+      absolute
+      inset-0
+      h-full
+      w-full
+      object-cover
+      scale-125
+      opacity-35
+    "
+  />
+) : (
+  shouldLoadVideo && (
+    <video
+      ref={videoRef}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      className="
+        absolute
+        inset-0
+        h-full
+        w-full
+        object-cover
+        scale-125
+        opacity-35
+        saturate-150
+        contrast-125
+      "
+    >
+      <source
+        src="/assets/videos/footer_video.mp4"
+        type="video/mp4"
+      />
+    </video>
+  )
+)}
     {/* DARK OVERLAY */}
     <div
       className="
@@ -143,7 +200,7 @@ useEffect(() => {
               <p className="flex items-center gap-3">
                 <img
                   src="/assets/icons/location.png"
-                  alt=""
+                  alt="Location"
                   className="h-5 w-5"
                 />
                 USA
@@ -152,7 +209,7 @@ useEffect(() => {
               <p className="flex items-center gap-3">
                 <img
                   src="/assets/icons/call.png"
-                  alt=""
+                  alt="Phone"
                   className="h-5 w-5"
                 />
                 +971 51 547 3625

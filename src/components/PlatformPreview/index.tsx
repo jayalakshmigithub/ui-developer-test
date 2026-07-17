@@ -38,7 +38,7 @@ const PlatformPreview = () => {
   return () => ctx.revert();
 }, []);
   return (
-    <section className="mx-auto max-w-[1440px] px-6 pt-0 pb-0 lg:pt-20 lg:pb-0">
+    <section id="platform" className="mx-auto max-w-[1440px] px-6 pt-0 pb-0 lg:pt-20 lg:pb-0">
 
       <div className="grid items-end gap-10 lg:grid-cols-2">
 
@@ -59,7 +59,7 @@ const PlatformPreview = () => {
 
       </div>
 
-      <div  ref={cardsRef} className="mt-20 mb-0 ">
+      <div  ref={cardsRef} className="lg:mt-20 lg:mb-0 mt-8  -mb-56">
         {featureCards.map((card,index ) => (
           <FeatureCard
             key={card.title}
