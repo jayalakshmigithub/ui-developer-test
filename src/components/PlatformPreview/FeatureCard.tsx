@@ -1,13 +1,18 @@
+import { featureCards } from "./featuresData";
 
 type Props = {
   title: string;
   description: string;
   image: string;
+   index: number;
+  
 };
 
-const FeatureCard = ({ title, description, image }: Props) => {
+const FeatureCard = ({ title, description, image,index }: Props) => {
   return (
-    <article className="overflow-hidden rounded-[34px] border-2 border-gray-300 bg-white">
+    <article  style={{
+    zIndex: featureCards.length - index,
+  }} className=" feature-card overflow-hidden rounded-[34px] border-2 border-gray-300 bg-white">
       <div className="grid items-start lg:grid-cols-[380px_1fr]">
 
         {/* Left Content */}

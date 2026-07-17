@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useMotionValueEvent } from "framer-motion";
 
@@ -8,24 +8,111 @@ const Hero = () => {
     target: heroRef,
     offset: ["start start", "end start"],
   });
-  const textOpacity = useTransform(scrollYProgress, [0, 0.28], [1, 0]);
-  const textY = useTransform(scrollYProgress, [0, 0.28], [0, -28]);
-  const phoneY = useTransform(scrollYProgress, [0, 0.35], [30, 0]);
-  const glowOpacity = useTransform(scrollYProgress, [0, 0.3], [0.08, 1]);
-  const leftCardOpacity = useTransform(scrollYProgress, [0.1, 0.36], [0, 1]);
-  const leftCardY = useTransform(scrollYProgress, [0.1, 0.36], [38, 0]);
-  const rightCardOpacity = useTransform(scrollYProgress, [0.16, 0.42], [0, 1]);
-  const rightCardY = useTransform(scrollYProgress, [0.16, 0.42], [38, 0]);
+  
+const textOpacity = useTransform(
+  scrollYProgress,
+  [0, 0.01, 0.04],
+  [1, 0.2, 0]
+);
+
+const textY = useTransform(
+  scrollYProgress,
+  [0, 0.04],
+  [0, -220]
+);
+const textScale = useTransform(
+  scrollYProgress,
+  [0, 0.05],
+  [1, 0.9]
+);
+const buttonY = useTransform(
+  scrollYProgress,
+  [0, 0.04],
+  [0, -218]
+);
+const buttonOpacity = useTransform(
+  scrollYProgress,
+  [0, 0.008, 0.03],
+  [1, 0.2, 0]
+);
+  
 
   useMotionValueEvent(scrollYProgress, "change", (v) => {
     console.log(v);
   });
 
+
+
+const phoneAnimation = {
+  hidden: {
+    opacity: 0,
+    y: 120,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+  },
+};
+const phoneY = useTransform(
+    scrollYProgress,
+    [0,0.2],
+    [220,0]
+);
+useMotionValueEvent(phoneY, "change", (v) => {
+  console.log("phoneY", v);
+});
+const phoneScale = useTransform(
+    scrollYProgress,
+    [0,0.22],
+    [0.78,1]
+);
+
+const leftOpacity = useTransform(
+  scrollYProgress,
+  [0.015, 0.08],
+  [0, 1]
+);
+
+const leftY = useTransform(
+  scrollYProgress,
+  [0.015, 0.08],
+  [120, 0]
+);
+
+const rightOpacity = useTransform(
+  scrollYProgress,
+  [0, 0.08],
+  [0.3, 1]
+);
+
+const rightY = useTransform(
+  scrollYProgress,
+  [0.04, 0.11],
+  [80, 0]
+);
+const leftX = useTransform(
+  scrollYProgress,
+  [0.015, 0.08],
+  [-80, 0]
+);
+
+const rightX = useTransform(
+  scrollYProgress,
+  [0.04, 0.11],
+  [7, 0]
+);
+
+const glowOpacity = useTransform(
+    scrollYProgress,
+    [0.15, 0.45],
+    [0, 1]
+);
+
   return (
     <section
       ref={heroRef}
       aria-labelledby="hero-heading"
-      className="relative isolate overflow-hidden bg-[#f9f9f9]
+      className="relative isolate overflow-x-clip bg-[#f9f9f9]
     pt-12
     xs:pt-14
     sm:pt-16
@@ -33,11 +120,15 @@ const Hero = () => {
     lg:pt-14
     xl:pt-16"
     >
-      <div className="relative z-10 mx-auto flex max-w-[1180px] flex-col items-center px-5 text-center sm:px-8">
+      <div className="relative z-20 mx-auto flex max-w-[1180px] flex-col items-center px-5 text-center sm:px-8">
         {/* Heading */}
         <motion.h1
-          id="hero-heading"
-          style={{ opacity: textOpacity, y: textY }}
+            id="hero-heading"
+  style={{
+    opacity: textOpacity,
+    y: textY,
+    scale: textScale,
+  }}
           className="
           max-w-[980px]
           font-semibold
@@ -50,7 +141,7 @@ const Hero = () => {
           sm:text-[44px]
           md:text-[58px]
           lg:text-[78px]
-          xl:text-[92px]
+          xl:text-[90px]
 
           sm:tracking-[-0.05em]
           lg:tracking-[-0.065em]
@@ -64,7 +155,14 @@ const Hero = () => {
 
         {/* Description */}
         <motion.p
-          style={{ opacity: textOpacity, y: textY }}
+        
+ 
+  
+  style={{
+    opacity: textOpacity,
+    y: textY,
+    scale: textScale,
+  }}
           className="
           mt-6
           max-w-[300px]
@@ -94,9 +192,16 @@ const Hero = () => {
 
         {/* Buttons */}
         <motion.div
-          style={{ opacity: textOpacity, y: textY }}
+          
+  
+ style={{
+    y: buttonY,
+    opacity: buttonOpacity,
+    scale: textScale,
+  }}
           className="
-          py-3
+          sm:py-3
+          lg:py-0
           mt-7
           flex
           flex-wrap
@@ -191,7 +296,8 @@ const Hero = () => {
         </motion.div>
 
         {/* Gradient */}
-        <img
+        <motion.img
+  
           src="/assets/images/hero_gradient.png"
           alt=""
           aria-hidden="true"
@@ -205,27 +311,45 @@ max-w-[1300px]  z-0 h-auto  -translate-x-1/2 lg:left-[50%] lg:translate-x-0"
           className="
           relative
           w-full
+z-20
 
-          h-[300px]
-          xs:h-[340px]
-          sm:mt-8
-          sm:h-[430px]
-          md:h-[520px]
-          lg:mt-[58px]
-          lg:h-[620px]
-          xl:h-[660px]
+              h-[calc(300px+55vh)]
+         xs:h-[calc(340px+55vh)]
+         sm:h-[calc(430px+65vh)]
+         md:h-[calc(520px+75vh)]
+          sm:mt-2
+lg:mt-2
+          lg:h-[calc(620px+85vh)]
+xl:h-[calc(680px+85vh)]
 
           lg:-translate-y-8
         "
         >
           {/* Phone */}
-          <img
+          <div           className="
+           sticky
+           top-20
+           w-full
+           h-[300px]
+           xs:h-[340px]
+           sm:h-[430px]
+           md:h-[520px]            lg:h-[620px]
+           xl:h-[680px]
+        ">
+
+         
+          <motion.img
+          style={{
+    y: phoneY,
+    scale: phoneScale
+}}
+
             src="/assets/images/iPhone 14 Pro.png"
             alt="Mobile certificate application preview"
             className="
             absolute
             left-1/2
-            top-0
+            -top-60
             z-10
             h-auto
             -translate-x-1/2
@@ -238,64 +362,88 @@ max-w-[1300px]  z-0 h-auto  -translate-x-1/2 lg:left-[50%] lg:translate-x-0"
             lg:w-[470px]
           "
           />
+           </div>
 
           {/* Left Card */}
-          <img
+           {/* <motion.img
+  src="/assets/images/img2.png"
+  className="absolute left-18 top-30 z-[9999] w-[330px]"
+  style={{
+    opacity: 1,
+    x: 0,
+    y: 0,
+  }}
+/> */}
+          <motion.img
+     
+ style={{
+    opacity: 1,
+    x: 0,
+    y: 0,
+  }}
+
             src="/assets/images/img2.png"
             alt="250+ trusted organizations"
             className="
             absolute
-            z-20
+           z-30
             h-auto
             rounded-[15px]
-
+drop-shadow-[0_28px_60px_rgba(0,0,0,0.22)]
             w-[120px]
             xs:w-[135px]
             sm:w-[180px]
             md:w-[250px]
-            lg:w-[360px]
+            lg:w-[320px]
 
-            left-[-10px]
+            left-[-8px]
             xs:left-[-20px]
             sm:left-[-12px]
             md:left-[2%]
-            lg:left-[2%]
+            lg:left-[7%]
 
-            top-[90px]
-            xs:top-[100px]
-            sm:top-[100px]
+            top-[50px]
+            xs:top-[20px]
+            sm:top-[30px]
             md:top-[110px]
-            lg:top-[50px]
+            lg:top-[70px]
           "
           />
 
           {/* Right Card */}
-          <img
+          <motion.img
+        
+    
+ style={{
+  opacity: 1,
+  x: rightX,
+  y: rightY,
+}}
             src="/assets/images/img1.png"
             alt="credentials verified securely"
             className="
             absolute
-            z-20
+            z-30
             h-auto
             rounded-[15px]
-
+drop-shadow-[0_28px_60px_rgba(0,0,0,0.22)]
             w-[120px]
             xs:w-[135px]
             sm:w-[180px]
             md:w-[250px]
             lg:w-[360px]
 
-            right-[-10px]
-            xs:right-[-20px]
+            right-[-4px]
+            xs:right-[-10px]
             sm:right-[-12px]
             md:right-[2%]
-            lg:right-[1%]
+            lg:right-[5%]
 
-            top-[160px]
+            top-[30px]
             xs:top-[100px]
             sm:top-[100px]
             md:top-[150px]
-            lg:top-[200px]
+            lg:top-[50px]
           "
           />
         </div>

@@ -1,9 +1,44 @@
+import { useRef } from "react";
 import FeatureCard from "./FeatureCard";
 import { featureCards } from "./featuresData";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const PlatformPreview = () => {
+  const cardsRef = useRef<HTMLDivElement>(null);
+  useGSAP(() => {
+  const ctx = gsap.context(() => {
+    const cards = gsap.utils.toArray<HTMLElement>(".feature-card");
+
+    cards.forEach((card, index) => {
+      if (index === 0) return;
+
+      gsap.fromTo(
+  card,
+  {
+    y: 120,
+  },
+  {
+    y: -(index * 120),
+    ease: "none",
+    scrollTrigger: {
+      trigger: card,
+      start: "top 75%",
+      end: "top 55%",
+      scrub: 0.8,
+    },
+  }
+);
+    });
+  }, cardsRef);
+
+  return () => ctx.revert();
+}, []);
   return (
-    <section className="mx-auto max-w-[1440px] px-6  lg:py-20">
+    <section className="mx-auto max-w-[1440px] px-6 pt-0 pb-0 lg:pt-20 lg:pb-0">
 
       <div className="grid items-end gap-10 lg:grid-cols-2">
 
@@ -24,11 +59,13 @@ const PlatformPreview = () => {
 
       </div>
 
-      <div className="mt-24 space-y-12">
-        {featureCards.map((card) => (
+      <div  ref={cardsRef} className="mt-20 mb-0 ">
+        {featureCards.map((card,index ) => (
           <FeatureCard
             key={card.title}
+            index={index}
             {...card}
+             
           />
         ))}
       </div>

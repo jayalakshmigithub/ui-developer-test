@@ -1,4 +1,15 @@
+import { motion, useInView } from "framer-motion";
+import { useRef, useState } from "react";
+import { useLayoutEffect } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+gsap.registerPlugin(ScrollTrigger);
 const OrbitSection = () => {
+const contentRef = useRef<HTMLDivElement>(null);
+const [isHovered, setIsHovered] = useState(false);
+const orbitRef = useRef<HTMLDivElement>(null);
+const sectionRef = useRef<HTMLDivElement>(null);
+
   // const workflowCards = [
   //   {
   //     title: (
@@ -109,6 +120,102 @@ const OrbitSection = () => {
     `,
   },
 ];
+
+
+useLayoutEffect(() => {
+  if (!orbitRef.current) return;
+
+  const cards = gsap.utils.toArray<HTMLElement>(".orbit-card");
+
+  const state = {
+    angle: 0,
+    radius: 290,
+  };
+
+  const updateCards = () => {
+    cards.forEach((card, index) => {
+      const yOffsets = [-25, 15, -15, 20, -10];
+     const startAngles = [
+    0,
+    68,
+    150,
+    225,
+    305,
+];
+
+const a =
+    (state.angle + startAngles[index]) *
+    Math.PI /
+    180;
+
+      // gsap.set(card, {
+      //   x: Math.cos(a) * state.radius,
+      //   y: Math.sin(a) * state.radius,
+      //   xPercent: -50,
+      //   yPercent: -50,
+      // });
+      const xRadius = state.radius;
+const yRadius = state.radius * 0.75;
+
+gsap.set(card, {
+  x: Math.cos(a) * xRadius,
+ y: Math.sin(a) * yRadius + yOffsets[index], 
+  xPercent: -50,
+  yPercent: -50,
+});
+    });
+  };
+
+  // Initial position
+  updateCards();
+
+  const ctx = gsap.context(() => {
+   gsap.to(state, {
+  angle: 90,
+  radius: 240,
+  duration: 2,
+  ease: "none",
+
+ scrollTrigger: {
+  trigger: sectionRef.current,
+  start: "top 80%",
+  end: "+=1800",
+  scrub: 3,
+},
+
+  onUpdate: updateCards,
+});
+  }, orbitRef);
+
+  return () => {
+    ctx.revert();
+  };
+}, []);
+
+const heading =
+  "PDFs get forged. Emails get lost. Manual checks create liability.";
+const paragraph =
+  "Lorem replaces static documents with cryptographically signed credentials issued directly from the source, with a full audit trail.";
+ const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.04,
+    },
+  },
+};
+
+const wordVariants = {
+  hidden: {
+    color: "#9CA3AF",
+  },
+  visible: {
+    color: "#292929",
+    transition: {
+      duration: 0.25,
+    },
+  },
+};
   return (
     <section
        aria-labelledby="workflows-heading"
@@ -117,11 +224,11 @@ const OrbitSection = () => {
     z-20
     overflow-hidden
 
-    -mt-14
-    xs:-mt-16
-    sm:-mt-20
-    md:-mt-24
-    lg:-mt-[226px]
+     -mt-[calc(56px+55vh)]
+   xs:-mt-[calc(64px+55vh)]
+   sm:-mt-[calc(80px+65vh)]
+   md:-mt-[calc(96px+75vh)]
+  lg:-mt-[calc(380px+85vh)]
 
     pb-24
     sm:pb-32
@@ -169,6 +276,7 @@ const OrbitSection = () => {
       </article> */}
       <article
   className="
+     group
     relative
     mx-auto
     overflow-hidden
@@ -255,7 +363,12 @@ const OrbitSection = () => {
 
   {/* Content */}
   <div
+   ref={contentRef}
+     onMouseEnter={() => setIsHovered(true)}
+  onMouseLeave={() => setIsHovered(false)}
     className="
+   
+    group
       relative
       z-20
       mx-auto
@@ -277,50 +390,145 @@ const OrbitSection = () => {
       lg:py-[180px]
     "
   >
-    <h2
-      className="
-        mt-2
 
-        max-w-[1420px]
+    <motion.h2
+  variants={containerVariants}
+  initial="hidden"
+  animate={isHovered ? "visible" : "hidden"}
+  className="
+    mt-2
 
-        font-light
-        tracking-[-0.06em]
-        leading-[1.05]
-        text-[#292929]
+    max-w-[1420px]
 
-        text-[24px]
-        sm:text-[36px]
-        md:text-[48px]
-        lg:text-[66px]
-        xl:text-[72px]
-      "
+    font-light
+    tracking-[-0.06em]
+    leading-[1.05]
+
+    text-[24px]
+    sm:text-[36px]
+    md:text-[48px]
+    lg:text-[66px]
+    xl:text-[72px]
+
+    group
+  "
+>
+  {heading.split(" ").map((word, index) => (
+    <motion.span
+      key={index}
+      variants={wordVariants}
+      className="inline-block"
     >
-      PDFs get forged. Emails get lost. Manual checks create liability.
-    </h2>
+      {word}&nbsp;
+    </motion.span>
+  ))}
+</motion.h2>
+   {/* <h2
+  className="
+    mt-2
 
-    <p
-      className="
-        mt-5
+    max-w-[1420px]
 
-        max-w-[1400px]
+    font-light
+    tracking-[-0.06em]
+    leading-[1.05]
 
-        font-light
-        tracking-[-0.045em]
-        leading-[1.15]
+    text-[24px]
+    sm:text-[36px]
+    md:text-[48px]
+    lg:text-[66px]
+    xl:text-[72px]
 
-        text-gray-400
+    group
+  "
+>
+  {heading.split(" ").map((word, index) => (
+  <motion.span
+  key={index}
+   className="inline-block"
+  initial={{ color: "#9CA3AF" }}
+  animate={{
+    color: isInView ? "#292929" : "#9CA3AF",
+  }}
+  transition={{
+    duration: 0.35,
+    delay: index * 0.03,
+  }}
+>
+  {word}&nbsp;
+</motion.span>
 
-        text-[18px]
-        sm:text-[26px]
-        md:text-[34px]
-        lg:mt-10
-        lg:text-[54px]
-        xl:text-[60px]
-      "
+  ))}
+</h2> */}
+
+<motion.p
+  variants={containerVariants}
+  initial="hidden"
+  animate={isHovered ? "visible" : "hidden"}
+  className="
+    mt-5
+    max-w-[1400px]
+
+    font-light
+    tracking-[-0.045em]
+    leading-[1.15]
+
+    text-[18px]
+    sm:text-[26px]
+    md:text-[34px]
+    lg:mt-10
+    lg:text-[54px]
+    xl:text-[60px]
+
+    group
+  "
+>
+  {paragraph.split(" ").map((word, index) => (
+    <motion.span
+      key={index}
+      variants={wordVariants}
+      className="inline-block"
     >
-      Lorem replaces static documents with cryptographically signed
-      credentials issued directly from the source, with a full audit trail.
-    </p>
+      {word}&nbsp;
+    </motion.span>
+  ))}
+</motion.p>
+    {/* <p
+  className="
+    mt-5
+    max-w-[1400px]
+
+    font-light
+    tracking-[-0.045em]
+    leading-[1.15]
+
+    text-[18px]
+    sm:text-[26px]
+    md:text-[34px]
+    lg:mt-10
+    lg:text-[54px]
+    xl:text-[60px]
+
+    group
+  "
+>
+  {paragraph.split(" ").map((word, index) => (
+  <motion.span
+  key={index}
+   className="inline-block"
+  initial={{ color: "#9CA3AF" }}
+  animate={{
+    color: isInView ? "#292929" : "#9CA3AF",
+  }}
+  transition={{
+    duration: 0.50,
+    delay: index * 0.06,
+  }}
+>
+  {word}&nbsp;
+</motion.span>
+  ))}
+</p> */}
   </div>
 </article>
 
@@ -507,7 +715,7 @@ const OrbitSection = () => {
 </div>
 
 
-<div className="relative mx-auto mt-10 hidden lg:block h-[650px] max-w-[1080px]">
+<div  ref={sectionRef} className="relative mx-auto mt-10 hidden lg:block h-[650px] max-w-[1080px]">
 
  
   <div
@@ -536,29 +744,23 @@ const OrbitSection = () => {
     />
   </div>
 
-  {workflowCards.map((card) => (
-    <div
-      key={card.title}
-      className={`absolute ${card.className}
-        flex items-center gap-3
-        rounded-full
-        border border-white/70
-        bg-white/80
-        px-6 py-3
-        shadow-[0_10px_30px_rgba(0,0,0,0.03)]
-        backdrop-blur-sm`}
-    >
-      <img
-        src={card.icon}
-        alt=""
-        className="h-6 w-6 flex-shrink-0"
-      />
-
-      <span className="text-[18px] leading-tight text-[#777]">
-        {card.title}
-      </span>
-    </div>
-  ))}
+  <div
+      ref={orbitRef}
+      className="absolute inset-0 pointer-events-none"
+  >
+    {workflowCards.map(card=>(
+      <div
+        key={card.title}
+        className="orbit-card absolute left-1/2 top-1/2 pointer-events-auto
+        flex items-center gap-3 rounded-full border border-white/70
+        bg-white/80 px-6 py-4
+        shadow-[0_10px_30px_rgba(0,0,0,0.03)] backdrop-blur-sm"
+      >
+        <img src={card.icon} className="h-8 w-8 flex-shrink-0"/>
+        <span className="text-[18px] text-[#777]">{card.title}</span>
+      </div>
+    ))}
+  </div>
 </div>
 </div>
       </div>
