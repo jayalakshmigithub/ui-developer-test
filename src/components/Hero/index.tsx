@@ -36,13 +36,7 @@ const Hero = () => {
       ref={heroRef}
       id="home"
       aria-labelledby="hero-heading"
-      className="relative isolate overflow-x-clip bg-[#f9f9f9]
-    pt-24
-    xs:pt-32
-    sm:pt-20
-    md:pt-18
-    lg:pt-24
-    xl:pt-32"
+      className="relative isolate overflow-x-clip bg-[#f9f9f9] pt-24  xs:pt-32  sm:pt-20  md:pt-18  lg:pt-24 xl:pt-32"
     >
       <div className="relative z-20 mx-auto flex max-w-[1180px] flex-col items-center px-5 text-center sm:px-8 ">
         {/* Heading */}
@@ -53,23 +47,7 @@ const Hero = () => {
             y: textY,
             scale: textScale,
           }}
-          className="
-          max-w-[980px]
-          font-semibold
-          text-[#292929]
-          leading-[0.9]
-          tracking-[-0.04em]
-
-          text-[28px]
-          xs:text-[32px]
-          sm:text-[44px]
-          md:text-[58px]
-          lg:text-[78px]
-          xl:text-[90px]
-
-          sm:tracking-[-0.05em]
-          lg:tracking-[-0.065em]
-        "
+          className="  max-w-[980px]  font-semibold text-[#292929] leading-[0.9] tracking-[-0.04em]  text-[28px]  xs:text-[32px]  sm:text-[44px]   md:text-[58px] lg:text-[78px] xl:text-[90px] sm:tracking-[-0.05em] lg:tracking-[-0.065em] "
         >
           Verification That
           <span className="block bg-gradient-to-r from-[#e7af00] via-[#ffe791] to-[#e7ad00] bg-clip-text text-transparent">
@@ -85,26 +63,7 @@ const Hero = () => {
             scale: textScale,
           }}
           className="
-          mt-6
-          max-w-[300px]
-          font-serif
-          text-[14px]
-          leading-[1.6]
-          text-[#666]
-
-          xs:max-w-[340px]
-
-          sm:mt-7
-          sm:max-w-[430px]
-          sm:text-[15px]
-
-          md:max-w-[520px]
-          md:text-[17px]
-
-          lg:mt-8
-          lg:max-w-[610px]
-          lg:text-[19px]
-        "
+          mt-6 max-w-[300px] font-serif text-[14px] leading-[1.6]  text-[#666]  xs:max-w-[340px] sm:mt-7 sm:max-w-[430px] sm:text-[15px]  md:max-w-[520px] md:text-[17px]  lg:mt-8 lg:max-w-[610px] lg:text-[19px] "
         >
           Lorem ipsum lorem ipsum Lorem ipsum lorem ipsum lorem
           <br className="hidden sm:block" />
@@ -117,22 +76,7 @@ const Hero = () => {
             opacity: buttonOpacity,
             scale: textScale,
           }}
-          className="
-          sm:py-3
-          lg:py-0
-          mt-7
-          flex
-          flex-wrap
-          items-center
-          justify-center
-          gap-2
-
-          sm:mt-8
-          sm:gap-3
-
-          lg:mt-10
-          lg:gap-4
-        "
+          className=" sm:py-3 lg:py-0 mt-7 flex flex-wrap items-center justify-center gap-2 sm:mt-8 sm:gap-3 lg:mt-10 lg:gap-4"
         >
           <a
             href="#book-demo"
@@ -217,42 +161,12 @@ const Hero = () => {
           src="/assets/images/hero_gradient.webp"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-[-50%] lg:top-[-85%] w-[186%] lg:w-[180%]
-max-w-[1300px]  z-0 h-auto  -translate-x-1/2 lg:left-[50%] lg:translate-x-0"
+          className="pointer-events-none absolute left-1/2 top-[-50%] lg:top-[-85%] w-[186%] lg:w-[180%] max-w-[1300px]  z-0 h-auto  -translate-x-1/2 lg:left-[50%] lg:translate-x-0"
         />
 
-        <div
-          className="
-          relative
-          w-full
-z-20
-
-              h-[calc(300px+55vh)]
-         xs:h-[calc(340px+55vh)]
-         sm:h-[calc(430px+65vh)]
-         md:h-[calc(520px+75vh)]
-          sm:mt-2
-lg:mt-2
-          lg:h-[calc(620px+85vh)]
-xl:h-[calc(680px+85vh)]
-
-          lg:-translate-y-8
-        "
-        >
+        <div className="  relative w-full z-20 h-[calc(300px+55vh)] xs:h-[calc(340px+55vh)]  sm:h-[calc(430px+65vh)]  md:h-[calc(520px+75vh)]   sm:mt-2 lg:mt-2  lg:h-[calc(620px+85vh)] xl:h-[calc(680px+85vh)] lg:-translate-y-8">
           {/* Phone */}
-          <div
-            className="
-           sticky
-           top-20
-           w-full
-           h-[300px]
-           xs:h-[340px]
-           sm:h-[430px]
-           md:h-[520px]            
-           lg:h-[620px]
-           xl:h-[680px]
-        "
-          >
+          <div className=" sticky top-20 w-full h-[300px]   xs:h-[340px]  sm:h-[430px] md:h-[520px]  lg:h-[620px]  xl:h-[680px]">
             <motion.img
               style={{
                 y: phoneY,
@@ -260,8 +174,8 @@ xl:h-[calc(680px+85vh)]
               }}
               src="/assets/images/iPhone 14 Pro.webp"
               alt="Mobile certificate application preview"
-               loading="eager"
-  fetchPriority="high"
+              loading="eager"
+              fetchPriority="high"
               className="
             absolute
             left-1/2

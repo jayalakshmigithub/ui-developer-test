@@ -104,7 +104,6 @@ const OrbitSection = () => {
       });
     };
 
-    
     updateCards();
 
     const ctx = gsap.context(() => {
@@ -156,7 +155,7 @@ const OrbitSection = () => {
   };
   return (
     <section
-    id="solution"
+      id="solution"
       aria-labelledby="workflows-heading"
       className="relative z-20 overflow-hidden -mt-[calc(56px+58vh)] xs:-mt-[calc(64px+55vh)] sm:-mt-[calc(80px+65vh)] md:-mt-[calc(96px+75vh)] lg:-mt-[calc(380px+85vh)] pb-24 sm:pb-32 lg:pb-44 lg:bg-[linear-gradient(to_bottom,transparent_0,transparent_220px,#f9f9f9_220px)]"
     >
@@ -191,7 +190,6 @@ const OrbitSection = () => {
           className=" absolute bottom-0 inset-x-0 z-20 h-[100px] sm:h-[150px] md:h-[180px] lg:h-[220px] bg-gradient-to-b  from-transparent via-[#f9f9f9]/40 to-[#f9f9f9] "
         />
 
-     
         <div
           ref={contentRef}
           onMouseEnter={() => setIsHovered(true)}
@@ -214,7 +212,6 @@ const OrbitSection = () => {
               </motion.span>
             ))}
           </motion.h2>
-       
 
           <motion.p
             variants={containerVariants}
@@ -232,7 +229,6 @@ const OrbitSection = () => {
               </motion.span>
             ))}
           </motion.p>
-         
         </div>
       </article>
 
@@ -252,95 +248,22 @@ const OrbitSection = () => {
         </p>
 
         <div className=" relative mx-auto mt-10 h-[360px]  xs:h-[420px] sm:h-[500px] md:h-[580px] lg:h-[650px] max-w-[1080px] ">
-        
           <div
             aria-hidden="true"
             className=" absolute left-1/2 top-1/2 size-[260px]  xs:size-[320px]  sm:size-[420px] md:size-[520px] lg:size-[610px] -translate-x-1/2 -translate-y-1/2 rounded-[39%] border-4 sm:border-[6px] lg:border-[8px]  border-white/75 "
           />
 
-         
           <div
             aria-hidden="true"
-            className="
-      absolute
-      left-1/2
-      top-1/2
-      size-[210px]
-      xs:size-[260px]
-      sm:size-[340px]
-      md:size-[420px]
-      lg:size-[500px]
-
-      -translate-x-1/2
-      -translate-y-1/2
-
-      rounded-[35%]
-      border-4
-      sm:border-[6px]
-      lg:border-[7px]
-      border-white/85
-    "
+            className=" absolute   left-1/2 top-1/2 size-[210px]  xs:size-[260px]  sm:size-[340px] md:size-[420px] lg:size-[500px] -translate-x-1/2  -translate-y-1/2 rounded-[35%] border-4 sm:border-[6px] lg:border-[7px]  border-white/85 "
           />
 
-        
           <div
             aria-hidden="true"
-            className="
-      absolute
-      left-1/2
-      top-1/2
-      size-[170px]
-      xs:size-[210px]
-      sm:size-[280px]
-      md:size-[340px]
-      lg:size-[396px]
-
-      -translate-x-1/2
-      -translate-y-1/2
-
-      rounded-[31%]
-      border-4
-      sm:border-[6px]
-      lg:border-[7px]
-      border-white/90
-
-      bg-[radial-gradient(circle_at_65%_38%,#fffadf_0%,#ffe7a7_42%,#f4d78f_100%)]
-      shadow-[0_0_65px_rgba(255,207,79,0.42)]
-    "
+            className=" absolute left-1/2  top-1/2 size-[170px] xs:size-[210px] sm:size-[280px]  md:size-[340px]  lg:size-[396px]  -translate-x-1/2  -translate-y-1/2 rounded-[31%] border-4  sm:border-[6px] lg:border-[7px] border-white/90  bg-[radial-gradient(circle_at_65%_38%,#fffadf_0%,#ffe7a7_42%,#f4d78f_100%)] shadow-[0_0_65px_rgba(255,207,79,0.42)]"
           />
 
-         
-          <div
-            className="
-      absolute
-      left-1/2
-      top-1/2
-      grid
-
-      size-[58px]
-      xs:size-[72px]
-      sm:size-[90px]
-      md:size-[105px]
-      lg:size-[122px]
-
-      -translate-x-1/2
-      -translate-y-1/2
-
-      place-items-center
-
-      rounded-[18px]
-      sm:rounded-[24px]
-      lg:rounded-[30px]
-
-      border-2
-      sm:border-[3px]
-      lg:border-4
-
-      border-white
-      bg-white
-      shadow-[0_10px_28px_rgba(201,151,36,0.12)]
-    "
-          >
+          <div className="  absolute left-1/2 top-1/2 grid size-[58px] xs:size-[72px] sm:size-[90px] md:size-[105px] lg:size-[122px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[18px] sm:rounded-[24px] lg:rounded-[30px]  border-2 sm:border-[3px] lg:border-4 border-white  bg-white shadow-[0_10px_28px_rgba(201,151,36,0.12)] ">
             <img
               src="/assets/images/logo.png"
               alt="Lorem"
